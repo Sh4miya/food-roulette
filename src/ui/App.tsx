@@ -77,8 +77,10 @@ export function App() {
     setRecommendation(null);
   };
 
+  const trimmedNewMealName = newMealName.trim();
+
   const addQuickMeal = () => {
-    const mealName = newMealName.trim();
+    const mealName = trimmedNewMealName;
     const restaurantName = newRestaurantName.trim() || 'My Custom Picks';
     if (!mealName) return;
 
@@ -212,9 +214,15 @@ export function App() {
         <p className="eyebrow">Seeded demo data</p>
         <h2 id="options-heading">Restaurant + meal options</h2>
         <div className="add-meal-card">
-          <input value={newRestaurantName} onChange={(event) => setNewRestaurantName(event.target.value)} placeholder="Restaurant name (optional)" />
-          <input value={newMealName} onChange={(event) => setNewMealName(event.target.value)} placeholder="Add a meal option" />
-          <button type="button" onClick={addQuickMeal}>Add meal</button>
+          <label>
+            Restaurant name <span>(optional)</span>
+            <input value={newRestaurantName} onChange={(event) => setNewRestaurantName(event.target.value)} placeholder="My Custom Picks" />
+          </label>
+          <label>
+            Meal option
+            <input value={newMealName} onChange={(event) => setNewMealName(event.target.value)} placeholder="Add a meal option" />
+          </label>
+          <button type="button" onClick={addQuickMeal} disabled={!trimmedNewMealName}>Add meal</button>
         </div>
         <div className="restaurant-grid">
           {restaurants.map((restaurant) => (
