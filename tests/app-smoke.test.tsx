@@ -17,6 +17,9 @@ describe('Food Roulette rendered MVP', () => {
     expect(screen.getByLabelText(/Dislikes/i)).toBeTruthy();
     expect(screen.getByLabelText(/Min price/i)).toBeTruthy();
     expect(screen.getByLabelText(/Max price/i)).toBeTruthy();
+    expect(screen.getByLabelText(/^Restaurant name/i)).toBeTruthy();
+    expect(screen.getByLabelText(/^Meal option$/i)).toBeTruthy();
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: /Add meal/i }).disabled).toBe(true);
     expect(screen.getByRole('button', { name: /Pick My Meal/i })).toBeTruthy();
     expect(screen.getByText(/Noodle Nook/i)).toBeTruthy();
 
